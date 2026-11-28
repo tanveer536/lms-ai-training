@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PESRP LMS Training Support & Client Registration Portal — Learn with Tanveer</title>
+  <!-- Tailwind CSS (for online/hosted view) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & Plus Jakarta Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Built-in Fallback CSS so Android Chrome local (content://) & offline mode look 100% styled */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f1f5f9;
+      background-image: radial-gradient(#cbd5e1 0.65px, transparent 0.65px);
+      background-size: 20px 20px;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; margin: 0; }
+    p { margin: 0; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .inline-block { display: inline-block; }
+    .block { display: block; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .max-w-7xl { max-width: 80rem; margin-left: auto; margin-right: auto; }
+    .max-w-3xl { max-width: 48rem; margin-left: auto; margin-right: auto; }
+    .max-w-md { max-width: 28rem; margin-left: auto; margin-right: auto; }
+    .max-w-lg { max-width: 32rem; margin-left: auto; margin-right: auto; }
+    .w-full { width: 100%; }
+    .w-12 { width: 3rem; }
+    .h-12 { height: 3rem; }
+    .w-14 { width: 3.5rem; }
+    .h-14 { height: 3.5rem; }
+    .w-16 { width: 4rem; }
+    .h-16 { height: 4rem; }
+    .w-6 { width: 1.5rem; }
+    .h-6 { height: 1.5rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-3\.5 { margin-top: 0.875rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid #e2e8f0; }
+    .border-2 { border: 2px solid #cbd5e1; }
+    .border-b { border-bottom: 1px solid #e2e8f0; }
+    .border-t { border-top: 1px solid #e2e8f0; }
+    .border-dashed { border-style: dashed; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-rose-200 { border-color: #fecdd3; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-600 { border-color: #059669; }
+    .bg-white { background-color: #ffffff; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-950\/95 { background-color: #020617; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-emerald-700 { background-color: #047857; }
+    .bg-teal-100 { background-color: #ccfbf1; }
+    .bg-teal-700 { background-color: #0f766e; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-600 { background-color: #e11d48; }
+    .bg-indigo-50 { background-color: #eef2ff; }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-gradient-to-br { background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%); }
+    .bg-gradient-to-r { background: linear-gradient(90deg, #047857 0%, #0f766e 100%); }
+    .text-white { color: #ffffff; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-slate-950 { color: #020617; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: #34d399; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-800 { color: #065f46; }
+    .text-teal-700 { color: #0f766e; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-600 { color: #d97706; }
+    .text-amber-800 { color: #92400e; }
+    .text-amber-900 { color: #78350f; }
+    .text-rose-600 { color: #e11d48; }
+    .text-rose-700 { color: #be123c; }
+    .text-rose-800 { color: #9f1239; }
+    .text-indigo-700 { color: #4338ca; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl { box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06); }
+    .overflow-hidden { overflow: hidden; }
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-between { justify-content: space-between; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:items-center { align-items: center; }
+      .lg\:justify-between { justify-content: space-between; }
+    }
+    input[type="text"], input[type="tel"], input[type="password"], input[type="number"], input[type="url"], select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.75rem;
+      border: 1px solid #cbd5e1;
+      font-size: 0.875rem;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 0.75rem;
+      font-family: inherit;
+    }
+    .fixed.inset-0 {
+      background-color: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .border-t-4.border-t-slate-800 { border-top: 4px solid #1e293b; }
+    .border-t-4.border-t-emerald-600 { border-top: 4px solid #059669; }
+    .border-t-4.border-t-teal-600 { border-top: 4px solid #0d9488; }
+    .border-t-4.border-t-rose-500 { border-top: 4px solid #f43f5e; }
+    .border-t-4.border-t-amber-500 { border-top: 4px solid #f59e0b; }
+    .border-t-4.border-t-indigo-600 { border-top: 4px solid #4f46e5; }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #printable-receipt-area,
+      #printable-receipt-area * {
+        visibility: visible !important;
+      }
+      #printable-receipt-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 24px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Toast Banner -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+      <span id="toast-icon" class="text-emerald-400 font-bold text-base">✓</span>
+      <span id="toast-msg">Done</span>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+      <p id="confirm-text" class="text-sm text-slate-600 mt-2 leading-relaxed">Are you sure?</p>
+      <div class="mt-6 flex justify-end gap-3">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          Cancel
+        </button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot Viewer Modal -->
+  <div id="screenshot-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 id="ss-modal-title" class="text-base font-extrabold text-slate-900">Payment Screenshot</h3>
+          <p id="ss-modal-sub" class="text-xs text-slate-500">Submitted by teacher</p>
+        </div>
+        <button type="button" onclick="closeScreenshotModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+          ✕ Close
+        </button>
+      </div>
+      <div class="mt-4 bg-slate-50 rounded-xl border border-slate-200 p-2 flex items-center justify-center max-h-[65vh] overflow-auto">
+        <img id="ss-modal-img" src="" alt="Payment Screenshot" class="max-w-full h-auto rounded-lg" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md text-white border-b border-slate-800/80 shadow-xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 border border-emerald-300/30 flex items-center justify-center shrink-0 text-xl font-extrabold text-white shadow-lg shadow-emerald-950/50">
+            LT
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                Learn with Tanveer • @learnwithtanveer36
+              </span>
+              <span id="header-fee-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+                1 Module: Rs. 200 • All 5 Modules: Rs. 700
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white mt-1">
+              PESRP LMS Training Support Portal
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-400">
+              Official Desk of <strong class="text-slate-200">TANVEER AMJAD PST</strong> • WhatsApp Support: <strong class="text-emerald-400">03047818536</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Mode Switcher Buttons -->
+        <div class="flex items-center gap-1.5 bg-slate-900 p-1.5 rounded-2xl border border-slate-800 self-start md:self-center shadow-inner">
+          <button id="nav-client-btn" type="button" onclick="switchMode('client')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-emerald-600 text-white shadow-md shadow-emerald-950/50">
+            📝 Client Form
+          </button>
+          <button id="nav-admin-btn" type="button" onclick="switchMode('admin')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800">
+            📊 Admin Dashboard
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 flex-1">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: CLIENT REGISTRATION FORM                                      -->
+    <!-- ===================================================================== -->
+    <section id="view-client" class="max-w-3xl mx-auto space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/90 overflow-hidden">
+        <!-- Form Hero Banner -->
+        <div class="relative bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white p-6 sm:p-8 overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+          <div class="relative flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              PESRP LMS Online Training Guidance (Modules 1–5)
+            </span>
+            <span class="text-xs font-semibold text-slate-300">Fast &amp; Verified Completion</span>
+          </div>
+          <h2 class="relative text-2xl sm:text-3xl font-extrabold tracking-tight mt-3">
+            Teacher Training Support Registration
+          </h2>
+          <p class="relative text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed max-w-2xl">
+            Apni mukammal maloomat, LMS login details, required modules (1 se 5 tak), aur advance payment ka screenshot attach karke submit karein.
+          </p>
+        </div>
+
+        <!-- Available Payment Accounts & Advance Payment Highlight -->
+        <div class="p-5 sm:p-7 bg-gradient-to-b from-amber-50/90 to-white border-b border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-amber-500 text-white text-xs font-extrabold flex items-center justify-center">1</span>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+                Step 1: Send Advance Payment to Official Account
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white shadow-sm">
+              ⚠️ All Payments Must Be Paid in Advance
+            </span>
+          </div>
+
+          <div id="client-payment-accounts-list" class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Dynamically rendered from Admin Payment Methods -->
+          </div>
+
+          <div class="mt-3.5 px-4 py-3 rounded-2xl bg-rose-50/90 border border-rose-200/90 flex items-start gap-2.5 text-xs font-bold text-rose-800">
+            <span class="text-sm leading-none mt-0.5">📌</span>
+            <span>Important Policy: All payments must be paid in advance. Advance payment aur screenshot verification ke foran baad aap ke modules solve karna shuru kar diye jayein ge.</span>
+          </div>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="client-reg-form" onsubmit="handleClientSubmit(event)" class="p-6 sm:p-8 space-y-6">
+          <!-- Step 2: Teacher Info -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Teacher Personal Information</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Teacher Full Name *</label>
+                <input type="text" id="reg-name" required placeholder="e.g., Muhammad Bilal PST" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm transition focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp Number *</label>
+                <input type="tel" id="reg-phone" required placeholder="e.g., 03001234567" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm transition focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">District *</label>
+              <input type="text" id="reg-district" required placeholder="e.g., Layyah, Multan, Lahore, Faisalabad..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm transition focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
+            </div>
+          </div>
+
+          <!-- Step 3: LMS Credentials Box -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center">3</span>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-800">PESRP LMS Account Credentials</p>
+              </div>
+              <span class="text-[11px] font-semibold text-amber-900 bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                🔒 Training complete hone ke baad password change kar lein
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">LMS Username / CNIC / Email *</label>
+                <input type="text" id="reg-username" required placeholder="Enter LMS Username" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white transition focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">LMS Password *</label>
+                <div class="relative">
+                  <input type="password" id="reg-password" required placeholder="Enter LMS Password" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white pr-16 transition focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
+                  <button type="button" onclick="toggleRegPassword()" id="toggle-pass-btn" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700 hover:bg-slate-200 transition">
+                    Show
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Modules Selection (1 to 5) -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center">4</span>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-800">Select Modules to Solve (1 to 5) *</label>
+              </div>
+              <button type="button" id="select-all-mod-btn" onclick="selectAllModules()" class="px-3 py-1 rounded-lg bg-emerald-50 text-xs font-bold text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
+                ✓ Select All 5 Modules (Rs. 700)
+              </button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <label class="cursor-pointer border-2 border-slate-200 rounded-2xl p-3 flex items-center justify-center gap-2 transition hover:border-emerald-500 has-[:checked]:bg-emerald-50 has-[:checked]:border-emerald-600 has-[:checked]:shadow-xs">
+                <input type="checkbox" name="req_modules" value="Module 1" onchange="recalculateClientFee()" checked class="w-4 h-4 accent-emerald-700" />
+                <span class="text-xs font-extrabold text-slate-800">Module 1</span>
+              </label>
+              <label class="cursor-pointer border-2 border-slate-200 rounded-2xl p-3 flex items-center justify-center gap-2 transition hover:border-emerald-500 has-[:checked]:bg-emerald-50 has-[:checked]:border-emerald-600 has-[:checked]:shadow-xs">
+                <input type="checkbox" name="req_modules" value="Module 2" onchange="recalculateClientFee()" checked class="w-4 h-4 accent-emerald-700" />
+                <span class="text-xs font-extrabold text-slate-800">Module 2</span>
+              </label>
+              <label class="cursor-pointer border-2 border-slate-200 rounded-2xl p-3 flex items-center justify-center gap-2 transition hover:border-emerald-500 has-[:checked]:bg-emerald-50 has-[:checked]:border-emerald-600 has-[:checked]:shadow-xs">
+                <input type="checkbox" name="req_modules" value="Module 3" onchange="recalculateClientFee()" checked class="w-4 h-4 accent-emerald-700" />
+                <span class="text-xs font-extrabold text-slate-800">Module 3</span>
+              </label>
+              <label class="cursor-pointer border-2 border-slate-200 rounded-2xl p-3 flex items-center justify-center gap-2 transition hover:border-emerald-500 has-[:checked]:bg-emerald-50 has-[:checked]:border-emerald-600 has-[:checked]:shadow-xs">
+                <input type="checkbox" name="req_modules" value="Module 4" onchange="recalculateClientFee()" checked class="w-4 h-4 accent-emerald-700" />
+                <span class="text-xs font-extrabold text-slate-800">Module 4</span>
+              </label>
+              <label class="col-span-2 sm:col-span-1 cursor-pointer border-2 border-slate-200 rounded-2xl p-3 flex items-center justify-center gap-2 transition hover:border-emerald-500 has-[:checked]:bg-emerald-50 has-[:checked]:border-emerald-600 has-[:checked]:shadow-xs">
+                <input type="checkbox" name="req_modules" value="Module 5" onchange="recalculateClientFee()" checked class="w-4 h-4 accent-emerald-700" />
+                <span class="text-xs font-extrabold text-slate-800">Module 5</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 5: Fee & Payment Method -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center">5</span>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Advance Payment Verification</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Advance Fee Paid (Rs.) *</label>
+                <input type="number" id="reg-paid" value="700" min="0" required class="w-full px-4 py-3 rounded-xl border-2 border-emerald-200 bg-emerald-50/40 text-sm font-extrabold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                <p id="reg-paid-hint" class="text-[11px] font-medium text-slate-500 mt-1">1 Module: Rs. 200 | All 5 Modules: Rs. 700 (Advance)</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Payment Method *</label>
+                <select id="reg-method-select" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Transaction ID (TID)</label>
+                <input type="text" id="reg-method" placeholder="e.g., TID 123456789" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Screenshot Upload -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-slate-700">Attach Advance Payment Screenshot *</label>
+            <div class="border-2 border-dashed border-slate-300 hover:border-emerald-600 rounded-2xl p-5 bg-slate-50/70 hover:bg-emerald-50/30 transition text-center">
+              <input type="file" id="reg-screenshot" accept="image/*" required onchange="previewScreenshot(event)" class="hidden" />
+              <label for="reg-screenshot" class="cursor-pointer flex flex-col items-center justify-center gap-2">
+                <span class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition">
+                  📎 Upload Payment Screenshot
+                </span>
+                <span id="ss-file-name" class="text-xs text-slate-500">JPG, PNG, or WebP image (Max 5 MB)</span>
+              </label>
+              <div id="ss-preview-wrap" class="hidden mt-4">
+                <img id="ss-preview-img" src="" alt="Preview" class="max-h-48 mx-auto rounded-2xl border border-slate-300 shadow-md" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="submit-reg-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-900/20 transition transform active:scale-[0.99]">
+            ✅ Submit Registration &amp; Advance Payment Details
+          </button>
+        </form>
+      </div>
+
+      <!-- Submission Success Card -->
+      <div id="reg-success-card" class="hidden bg-white rounded-3xl shadow-md border-2 border-emerald-600 p-6 sm:p-8 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl font-extrabold mx-auto">
+          ✓
+        </div>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Registration Submitted Successfully!</h3>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+          Aap ka data aur advance payment screenshot record ho gaya hai. Fori confirmation ke liye neechay WhatsApp button dabayein.
+        </p>
+        <div id="reg-summary-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left text-xs sm:text-sm max-w-md mx-auto space-y-1"></div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button type="button" id="send-wa-confirm-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+            💬 Send Confirmation on WhatsApp (03047818536)
+          </button>
+          <button type="button" onclick="resetClientForm()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+            + Register Another Teacher
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: ADMIN DASHBOARD                                               -->
+    <!-- ===================================================================== -->
+    <section id="view-admin" class="hidden space-y-6">
+
+      <!-- Admin PIN Lock Screen -->
+      <div id="admin-lock-box" class="max-w-md mx-auto bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-2xl font-extrabold mx-auto">
+          🔐
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">Admin Dashboard Login</h2>
+        <p class="text-xs text-slate-500">Default PIN: <strong>1234</strong></p>
+        <form onsubmit="unlockAdmin(event)" class="space-y-3">
+          <input type="password" id="admin-pin-input" maxlength="8" required placeholder="Enter Admin PIN (1234)" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg font-extrabold tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <div class="grid grid-cols-2 gap-2">
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition">
+              Unlock Dashboard
+            </button>
+            <button type="button" onclick="quickUnlockAdmin()" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+              ⚡ Quick Unlock (1234)
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Unlocked Dashboard Content -->
+      <div id="admin-dashboard-content" class="hidden space-y-6">
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 border-t-4 border-t-slate-800">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Teachers</p>
+            <p id="kpi-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 border-t-4 border-t-emerald-600">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Paid Clients</p>
+            <p id="kpi-paid-count" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 border-t-4 border-t-teal-600">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Collected Fee</p>
+            <p id="kpi-revenue" class="text-xl font-extrabold text-teal-700 mt-1">Rs. 0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 border-t-4 border-t-rose-500">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Pending Due</p>
+            <p id="kpi-due" class="text-xl font-extrabold text-rose-600 mt-1">Rs. 0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 border-t-4 border-t-amber-500">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">In Progress</p>
+            <p id="kpi-progress" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 border-t-4 border-t-indigo-600">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">All 5 Complete</p>
+            <p id="kpi-all-done" class="text-2xl font-extrabold text-indigo-700 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Admin Controls Bar -->
+        <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
+          <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+            <input type="text" id="admin-search" oninput="renderAdminRecords()" placeholder="Search teacher name, district, username, or phone..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <select id="admin-filter" onchange="renderAdminRecords()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+              <option value="ALL">All Teachers</option>
+              <option value="ALL_5_DONE">All 5 Modules Complete</option>
+              <option value="INCOMPLETE">Modules Remaining</option>
+              <option value="DUE">Fee Balance Due</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="toggleSettingsPanel()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+              ⚙️ Fee, Payment Methods &amp; Sync
+            </button>
+            <button type="button" onclick="exportCSV()" class="px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
+              ⬇ Export Excel (CSV)
+            </button>
+            <button type="button" onclick="lockAdmin()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+              🔒 Lock
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Settings Panel (Fees, Payment Methods, Google Sheet Sync) -->
+        <div id="settings-panel" class="hidden bg-white rounded-2xl shadow-sm border-2 border-slate-300 p-5 space-y-5 no-print">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Portal Settings: Rates, Payment Methods &amp; Google Sheets</h3>
+              <p class="text-xs text-slate-500">Yahan se charges aur payment accounts (JazzCash, Easypaisa, Bank) update karein — Client Form par foran reflect hon ge.</p>
+            </div>
+            <button type="button" onclick="toggleSettingsPanel()" class="text-xs font-bold text-slate-500 hover:text-slate-900">✕ Close</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Left: Fee Rates & Payment Methods -->
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Single Module Rate (Rs.)</label>
+                  <input type="number" id="cfg-per-module-fee" min="0" value="200" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-extrabold text-amber-800 bg-amber-50/50" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">All 5 Modules Package (Rs.)</label>
+                  <input type="number" id="cfg-package-fee" min="0" value="700" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-extrabold text-emerald-800 bg-emerald-50/50" />
+                </div>
+              </div>
+
+              <!-- Payment Methods Manager -->
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <label class="block text-xs font-extrabold text-slate-800 uppercase tracking-wider">
+                  Payment Methods (JazzCash / Easypaisa / Bank)
+                </label>
+                <div id="admin-payment-methods-list" class="space-y-2">
+                  <!-- Dynamically rendered -->
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                  <select id="new-pm-type" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                    <option value="JazzCash">JazzCash</option>
+                    <option value="Easypaisa">Easypaisa</option>
+                    <option value="Bank Account">Bank Account</option>
+                    <option value="SadaPay / NayaPay">SadaPay / NayaPay</option>
+                  </select>
+                  <input type="text" id="new-pm-title" placeholder="Account Title (e.g. Tanveer Amjad)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                  <div class="flex gap-1.5">
+                    <input type="text" id="new-pm-number" placeholder="Account / IBAN Number" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                    <button type="button" onclick="addPaymentMethod()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shrink-0">
+                      + Add
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Change Admin PIN</label>
+                  <input type="text" id="cfg-new-pin" maxlength="8" placeholder="New PIN (e.g. 7860)" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold w-36" />
+                </div>
+                <button type="button" onclick="saveAdminSettings()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-xs">
+                  💾 Save &amp; Sync Settings
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Google Sheets Sync -->
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Google Apps Script Web App URL (Optional Online Sync)</label>
+                <input type="url" id="cfg-script-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs" />
+              </div>
+
+              <div class="bg-slate-900 text-slate-100 rounded-xl p-3 text-xs space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-amber-300">Apps Script Code (Live Sync)</span>
+                  <button type="button" onclick="copyScriptCode()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold">
+                    📋 Copy Code
+                  </button>
+                </div>
+                <pre id="apps-script-snippet" class="overflow-x-auto text-[11px] text-emerald-300 leading-relaxed max-h-36">function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var cfg = ss.getSheetByName('Config');
+  var fee = cfg ? Number(cfg.getRange('A2').getValue()) : 700;
+  var perMod = cfg ? Number(cfg.getRange('B2').getValue()) : 200;
+  return ContentService.createTextOutput(JSON.stringify({
+    packageFee: fee || 700,
+    perModuleFee: perMod || 200
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheets()[0];
+  var data = JSON.parse(e.postData.contents);
+  if (data.action === 'SET_CONFIG') {
+    var cfg = ss.getSheetByName('Config') || ss.insertSheet('Config');
+    cfg.getRange('A1:B2').setValues([['PackageFee', 'PerModuleFee'], [data.packageFee, data.perModuleFee]]);
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
+  }
+  sheet.appendRow([new Date(), data.name, data.phone, data.district, data.username, data.password, data.requiredModules.join(', '), data.paidAmount, data.paymentMethod, data.m1, data.m2, data.m3, data.m4, data.m5]);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teacher Records List -->
+        <div id="admin-records-container" class="space-y-4">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Hidden Printable Receipt Area -->
+        <div id="printable-receipt-area" class="hidden bg-white p-8 border border-slate-300 rounded-2xl">
+          <div class="border-b-2 border-emerald-700 pb-4 flex justify-between items-start">
+            <div>
+              <p class="text-xs font-extrabold uppercase text-emerald-700">Official Training Guidance Receipt</p>
+              <h3 class="text-xl font-extrabold text-slate-900">Learn with Tanveer</h3>
+              <p class="text-xs text-slate-600">TANVEER AMJAD PST • @learnwithtanveer36 • WhatsApp: 03047818536</p>
+            </div>
+            <div class="text-right text-xs">
+              <p id="p-rec-id" class="font-bold">Receipt #</p>
+              <p id="p-rec-date" class="text-slate-500">Date</p>
+            </div>
+          </div>
+          <div class="mt-4 text-sm space-y-1">
+            <p><strong>Teacher Name:</strong> <span id="p-rec-name"></span></p>
+            <p><strong>District:</strong> <span id="p-rec-district"></span></p>
+            <p><strong>WhatsApp:</strong> <span id="p-rec-phone"></span></p>
+            <p><strong>Modules Requested:</strong> <span id="p-rec-req"></span></p>
+            <p><strong>Module Progress:</strong> <span id="p-rec-prog"></span></p>
+            <p><strong>Payment Method:</strong> <span id="p-rec-method"></span></p>
+            <p><strong>Advance Fee Paid:</strong> Rs. <span id="p-rec-paid"></span> / Rs. <span id="p-rec-total"></span></p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200 flex justify-between text-xs text-slate-500">
+            <span>All payments received in advance.</span>
+            <span class="font-bold text-slate-700">Signature: Tanveer Amjad PST</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 text-xs py-4 px-4 text-center border-t border-slate-800 no-print">
+    Developed by <strong class="text-white">TANVEER AMJAD PST</strong> | <strong class="text-emerald-400">Learn with Tanveer</strong> (@learnwithtanveer36) | WhatsApp: <strong class="text-amber-300">03047818536</strong>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    const RECORDS_KEY = 'lwt_portal_records_v3';
+    const SETTINGS_KEY = 'lwt_portal_settings_v3';
+    const DEFAULT_PACKAGE_FEE = 700;
+    const DEFAULT_PER_MODULE_FEE = 200;
+
+    const DEFAULT_PAYMENT_METHODS = [
+      { id: 'PM-1', type: 'JazzCash', title: 'Tanveer Amjad', number: '03047818536', active: true },
+      { id: 'PM-2', type: 'Easypaisa', title: 'Tanveer Amjad', number: '03047818536', active: false },
+      { id: 'PM-3', type: 'Bank Account', title: 'Tanveer Amjad (Meezan / HBL)', number: 'Add IBAN / Account #', active: false }
+    ];
+
+    const DEMO_RECORDS = [
+      {
+        id: 'LWT-1001',
+        name: 'Muhammad Imran PST',
+        phone: '03001122334',
+        district: 'Layyah',
+        username: '3220312345671',
+        password: '********',
+        requiredModules: ['Module 1', 'Module 2', 'Module 3', 'Module 4', 'Module 5'],
+        totalFee: 700,
+        paidAmount: 700,
+        paymentMethod: 'JazzCash (TID 998122)',
+        screenshot: '',
+        m1: 'Completed',
+        m2: 'Completed',
+        m3: 'Completed',
+        m4: 'Completed',
+        m5: 'Completed',
+        certificateName: '',
+        certificateData: '',
+        date: '2026-11-28'
+      },
+      {
+        id: 'LWT-1002',
+        name: 'Sajid Mehmood EST',
+        phone: '03019876543',
+        district: 'Multan',
+        username: 'sajid.est@pesrp.edu.pk',
+        password: '********',
+        requiredModules: ['Module 1'],
+        totalFee: 200,
+        paidAmount: 200,
+        paymentMethod: 'JazzCash (TID 441209)',
+        screenshot: '',
+        m1: 'Completed',
+        m2: 'Pending',
+        m3: 'Pending',
+        m4: 'Pending',
+        m5: 'Pending',
+        certificateName: '',
+        certificateData: '',
+        date: '2026-11-28'
+      }
+    ];
+
+    let records = [];
+    let settings = {
+      pin: '1234',
+      scriptUrl: '',
+      packageFee: DEFAULT_PACKAGE_FEE,
+      perModuleFee: DEFAULT_PER_MODULE_FEE,
+      paymentMethods: JSON.parse(JSON.stringify(DEFAULT_PAYMENT_METHODS))
+    };
+    let uploadedScreenshotBase64 = '';
+    let confirmCallback = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      applyFeeToUI();
+      renderClientPaymentMethods();
+      recalculateClientFee();
+      syncLiveFeeFromCloud();
+    });
+
+    function loadStorage() {
+      try {
+        const rawRec = localStorage.getItem(RECORDS_KEY);
+        records = rawRec ? JSON.parse(rawRec) : [...DEMO_RECORDS];
+        if (!rawRec) saveRecords();
+
+        const rawSet = localStorage.getItem(SETTINGS_KEY);
+        if (rawSet) {
+          const parsed = JSON.parse(rawSet);
+          settings = Object.assign({
+            pin: '1234',
+            scriptUrl: '',
+            packageFee: DEFAULT_PACKAGE_FEE,
+            perModuleFee: DEFAULT_PER_MODULE_FEE,
+            paymentMethods: JSON.parse(JSON.stringify(DEFAULT_PAYMENT_METHODS))
+          }, parsed);
+          if (!Array.isArray(settings.paymentMethods) || !settings.paymentMethods.length) {
+            settings.paymentMethods = JSON.parse(JSON.stringify(DEFAULT_PAYMENT_METHODS));
+          }
+        }
+      } catch (e) {
+        records = [...DEMO_RECORDS];
+      }
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(RECORDS_KEY, JSON.stringify(records));
+      } catch (e) {
+        showToast('Browser storage full. Delete old screenshots/certificates.', true);
+      }
+    }
+
+    function saveSettingsStorage() {
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      } catch (e) {}
+    }
+
+    function getPackageFee() {
+      const f = Number(settings.packageFee);
+      return !isNaN(f) && f > 0 ? f : DEFAULT_PACKAGE_FEE;
+    }
+
+    function getPerModuleFee() {
+      const f = Number(settings.perModuleFee);
+      return !isNaN(f) && f > 0 ? f : DEFAULT_PER_MODULE_FEE;
+    }
+
+    function calculateRequiredTotal(selectedCount) {
+      const pkg = getPackageFee();
+      const single = getPerModuleFee();
+      if (selectedCount <= 0) return single;
+      if (selectedCount >= 5) return pkg;
+      return selectedCount * single;
+    }
+
+    function applyFeeToUI() {
+      const pkg = getPackageFee();
+      const single = getPerModuleFee();
+      const badgeEl = document.getElementById('header-fee-badge');
+      const selectAllBtn = document.getElementById('select-all-mod-btn');
+      const hintEl = document.getElementById('reg-paid-hint');
+
+      if (badgeEl) badgeEl.textContent = `1 Module: Rs. ${single} • All 5 Modules: Rs. ${pkg}`;
+      if (selectAllBtn) selectAllBtn.textContent = `✓ Select All 5 Modules (Rs. ${pkg})`;
+      if (hintEl) hintEl.textContent = `1 Module: Rs. ${single} | All 5 Modules: Rs. ${pkg} (All Payments in Advance)`;
+    }
+
+    function renderClientPaymentMethods() {
+      const listEl = document.getElementById('client-payment-accounts-list');
+      const selectEl = document.getElementById('reg-method-select');
+      const activeMethods = settings.paymentMethods.filter(m => m.active);
+      const displayList = activeMethods.length ? activeMethods : settings.paymentMethods;
+
+      if (listEl) {
+        listEl.innerHTML = displayList.map(m => `
+          <div class="bg-white border border-amber-200 rounded-2xl p-3.5 flex items-center justify-between gap-2 shadow-2xs">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-100 text-amber-900">
+                ${escapeHTML(m.type)}
+              </span>
+              <p class="text-xs font-bold text-slate-800 mt-1">${escapeHTML(m.title)}</p>
+              <p class="text-sm font-extrabold text-emerald-800 tracking-wide">${escapeHTML(m.number)}</p>
+            </div>
+            <button type="button" onclick="copyText('${escapeHTML(m.number)}', '${escapeHTML(m.type)} number copied!')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0">
+              📋 Copy
+            </button>
+          </div>
+        `).join('');
+      }
+
+      if (selectEl) {
+        selectEl.innerHTML = displayList.map(m =>
+          `<option value="${escapeHTML(m.type)}">${escapeHTML(m.type)} (${escapeHTML(m.number)})</option>`
+        ).join('');
+      }
+    }
+
+    function renderAdminPaymentMethods() {
+      const container = document.getElementById('admin-payment-methods-list');
+      if (!container) return;
+
+      container.innerHTML = settings.paymentMethods.map(m => `
+        <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" ${m.active ? 'checked' : ''} onchange="togglePaymentMethodActive('${m.id}')" class="w-4 h-4 accent-emerald-700" />
+            <span class="font-extrabold text-slate-900">${escapeHTML(m.type)}:</span>
+            <span class="text-slate-700">${escapeHTML(m.title)}</span>
+            <span class="font-mono font-bold text-emerald-700">(${escapeHTML(m.number)})</span>
+          </label>
+          <button type="button" onclick="removePaymentMethod('${m.id}')" class="text-rose-600 hover:underline font-bold px-2">
+            Remove
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function addPaymentMethod() {
+      const type = document.getElementById('new-pm-type').value;
+      const title = document.getElementById('new-pm-title').value.trim();
+      const number = document.getElementById('new-pm-number').value.trim();
+
+      if (!title || !number) {
+        showToast('Account Title aur Number dono likhein.', true);
+        return;
+      }
+
+      settings.paymentMethods.push({
+        id: 'PM-' + Date.now(),
+        type,
+        title,
+        number,
+        active: true
+      });
+      saveSettingsStorage();
+      renderAdminPaymentMethods();
+      renderClientPaymentMethods();
+      document.getElementById('new-pm-title').value = '';
+      document.getElementById('new-pm-number').value = '';
+      showToast(`${type} account added & shown on Client Form!`);
+    }
+
+    function togglePaymentMethodActive(id) {
+      const pm = settings.paymentMethods.find(m => m.id === id);
+      if (!pm) return;
+      pm.active = !pm.active;
+      saveSettingsStorage();
+      renderAdminPaymentMethods();
+      renderClientPaymentMethods();
+      showToast(`${pm.type} ${pm.active ? 'enabled' : 'hidden'} on Client Form.`);
+    }
+
+    function removePaymentMethod(id) {
+      if (settings.paymentMethods.length <= 1) {
+        showToast('Kam az kam ek payment method active rakhna zaroori hai.', true);
+        return;
+      }
+      settings.paymentMethods = settings.paymentMethods.filter(m => m.id !== id);
+      saveSettingsStorage();
+      renderAdminPaymentMethods();
+      renderClientPaymentMethods();
+      showToast('Payment method removed.');
+    }
+
+    function recalculateClientFee() {
+      const checkedCount = document.querySelectorAll('input[name="req_modules"]:checked').length;
+      const calculatedFee = calculateRequiredTotal(checkedCount);
+      const paidInput = document.getElementById('reg-paid');
+      if (paidInput) {
+        paidInput.value = calculatedFee;
+      }
+    }
+
+    async function syncLiveFeeFromCloud() {
+      if (!settings.scriptUrl) return;
+      try {
+        const res = await fetch(settings.scriptUrl);
+        const data = await res.json();
+        let updated = false;
+        if (data && Number(data.packageFee) > 0) {
+          settings.packageFee = Number(data.packageFee);
+          updated = true;
+        }
+        if (data && Number(data.perModuleFee) > 0) {
+          settings.perModuleFee = Number(data.perModuleFee);
+          updated = true;
+        }
+        if (updated) {
+          saveSettingsStorage();
+          applyFeeToUI();
+          recalculateClientFee();
+        }
+      } catch (err) {}
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toast-box');
+      const icon = document.getElementById('toast-icon');
+      document.getElementById('toast-msg').textContent = msg;
+      icon.textContent = isError ? '!' : '✓';
+      icon.className = isError ? 'text-rose-400 font-bold text-base' : 'text-emerald-400 font-bold text-base';
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    // Confirm Helper
+    function openConfirm(title, text, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-text').textContent = text;
+      confirmCallback = onOk;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    });
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      if (typeof confirmCallback === 'function') confirmCallback();
+      confirmCallback = null;
+    });
+
+    // Clipboard Copy Helper
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied!');
+      } catch (e) {
+        showToast('Copy failed.', true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Mode Switcher
+    function switchMode(mode) {
+      const clientView = document.getElementById('view-client');
+      const adminView = document.getElementById('view-admin');
+      const cBtn = document.getElementById('nav-client-btn');
+      const aBtn = document.getElementById('nav-admin-btn');
+
+      if (mode === 'client') {
+        clientView.classList.remove('hidden');
+        adminView.classList.add('hidden');
+        cBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-emerald-600 text-white shadow-md shadow-emerald-950/50';
+        aBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800';
+      } else {
+        clientView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        aBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-emerald-600 text-white shadow-md shadow-emerald-950/50';
+        cBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800';
+      }
+    }
+
+    // Client Form Helpers
+    function toggleRegPassword() {
+      const inp = document.getElementById('reg-password');
+      const btn = document.getElementById('toggle-pass-btn');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    function selectAllModules() {
+      document.querySelectorAll('input[name="req_modules"]').forEach(cb => {
+        cb.checked = true;
+      });
+      recalculateClientFee();
+      showToast(`All 5 Modules selected (Package: Rs. ${getPackageFee()})`);
+    }
+
+    function previewScreenshot(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      document.getElementById('ss-file-name').textContent = file.name;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 700;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedScreenshotBase64 = canvas.toDataURL('image/jpeg', 0.72);
+
+          document.getElementById('ss-preview-img').src = uploadedScreenshotBase64;
+          document.getElementById('ss-preview-wrap').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleClientSubmit(e) {
+      e.preventDefault();
+      const checkedMods = Array.from(document.querySelectorAll('input[name="req_modules"]:checked')).map(cb => cb.value);
+      if (!checkedMods.length) {
+        showToast('Kam az kam 1 module zaroor select karein.', true);
+        return;
+      }
+
+      const name = document.getElementById('reg-name').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const district = document.getElementById('reg-district').value.trim();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value.trim();
+      const totalFee = calculateRequiredTotal(checkedMods.length);
+      const paidAmount = Math.max(0, Number(document.getElementById('reg-paid').value) || 0);
+      const selectedMethod = document.getElementById('reg-method-select').value || 'JazzCash';
+      const tid = document.getElementById('reg-method').value.trim();
+      const paymentMethod = tid ? `${selectedMethod} (${tid})` : selectedMethod;
+
+      const newRecord = {
+        id: 'LWT-' + Math.floor(1000 + Math.random() * 9000),
+        name,
+        phone,
+        district,
+        username,
+        password,
+        requiredModules: checkedMods,
+        totalFee,
+        paidAmount,
+        paymentMethod,
+        screenshot: uploadedScreenshotBase64,
+        m1: checkedMods.includes('Module 1') ? 'Pending' : 'Not Selected',
+        m2: checkedMods.includes('Module 2') ? 'Pending' : 'Not Selected',
+        m3: checkedMods.includes('Module 3') ? 'Pending' : 'Not Selected',
+        m4: checkedMods.includes('Module 4') ? 'Pending' : 'Not Selected',
+        m5: checkedMods.includes('Module 5') ? 'Pending' : 'Not Selected',
+        certificateName: '',
+        certificateData: '',
+        date: new Date().toISOString().slice(0, 10)
+      };
+
+      records.unshift(newRecord);
+      saveRecords();
+
+      if (settings.scriptUrl) {
+        try {
+          await fetch(settings.scriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newRecord)
+          });
+        } catch (err) {}
+      }
+
+      document.getElementById('client-reg-form').closest('.bg-white').classList.add('hidden');
+      const successCard = document.getElementById('reg-success-card');
+      successCard.classList.remove('hidden');
+
+      document.getElementById('reg-summary-box').innerHTML = `
+        <p><strong>Registration ID:</strong> ${escapeHTML(newRecord.id)}</p>
+        <p><strong>Teacher Name:</strong> ${escapeHTML(newRecord.name)}</p>
+        <p><strong>District:</strong> ${escapeHTML(newRecord.district)}</p>
+        <p><strong>LMS Username:</strong> ${escapeHTML(newRecord.username)}</p>
+        <p><strong>Modules Requested:</strong> ${escapeHTML(newRecord.requiredModules.join(', '))}</p>
+        <p><strong>Advance Paid:</strong> Rs. ${newRecord.paidAmount} / Rs. ${newRecord.totalFee} (${escapeHTML(newRecord.paymentMethod)})</p>
+      `;
+
+      document.getElementById('send-wa-confirm-btn').onclick = () => {
+        const msg =
+`Assalam-o-Alaikum *Tanveer Amjad*! 👋
+Maine *PESRP LMS Training Support* ke liye registration form submit kar diya hai:
+
+🆔 *ID:* ${newRecord.id}
+👤 *Name:* ${newRecord.name}
+📍 *District:* ${newRecord.district}
+📱 *WhatsApp:* ${newRecord.phone}
+🔑 *LMS Username:* ${newRecord.username}
+📚 *Modules:* ${newRecord.requiredModules.join(', ')}
+💰 *Advance Paid:* Rs. ${newRecord.paidAmount} (${newRecord.paymentMethod})
+
+Payment screenshot attach kar diya gaya hai. Please confirm kar dein.`;
+        window.open(`https://wa.me/923047818536?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      };
+
+      showToast('Registration saved successfully!');
+    }
+
+    function resetClientForm() {
+      document.getElementById('client-reg-form').reset();
+      uploadedScreenshotBase64 = '';
+      document.getElementById('ss-file-name').textContent = 'JPG, PNG, or WebP image (Max 5 MB)';
+      document.getElementById('ss-preview-wrap').classList.add('hidden');
+      document.getElementById('reg-success-card').classList.add('hidden');
+      document.getElementById('client-reg-form').closest('.bg-white').classList.remove('hidden');
+      renderClientPaymentMethods();
+      selectAllModules();
+    }
+
+    // Admin Dashboard Auth & Rendering
+    function openUnlockedAdminUI() {
+      document.getElementById('admin-lock-box').classList.add('hidden');
+      document.getElementById('admin-dashboard-content').classList.remove('hidden');
+      document.getElementById('cfg-script-url').value = settings.scriptUrl || '';
+      document.getElementById('cfg-package-fee').value = getPackageFee();
+      document.getElementById('cfg-per-module-fee').value = getPerModuleFee();
+      renderAdminPaymentMethods();
+      renderAdminDashboard();
+    }
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      if (entered === settings.pin || entered === '1234') {
+        openUnlockedAdminUI();
+        document.getElementById('admin-pin-input').value = '';
+        showToast('Admin Dashboard unlocked!');
+      } else {
+        showToast('Incorrect PIN! Use 1234 or click Quick Unlock.', true);
+      }
+    }
+
+    function quickUnlockAdmin() {
+      openUnlockedAdminUI();
+      showToast('Admin Dashboard unlocked!');
+    }
+
+    function lockAdmin() {
+      document.getElementById('admin-dashboard-content').classList.add('hidden');
+      document.getElementById('admin-lock-box').classList.remove('hidden');
+    }
+
+    function toggleSettingsPanel() {
+      const panel = document.getElementById('settings-panel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        renderAdminPaymentMethods();
+      }
+    }
+
+    async function saveAdminSettings() {
+      const url = document.getElementById('cfg-script-url').value.trim();
+      const newPin = document.getElementById('cfg-new-pin').value.trim();
+      const newFee = Number(document.getElementById('cfg-package-fee').value);
+      const newPerModFee = Number(document.getElementById('cfg-per-module-fee').value);
+
+      settings.scriptUrl = url;
+      if (newPin) settings.pin = newPin;
+      if (!isNaN(newFee) && newFee > 0) settings.packageFee = newFee;
+      if (!isNaN(newPerModFee) && newPerModFee > 0) settings.perModuleFee = newPerModFee;
+
+      saveSettingsStorage();
+      applyFeeToUI();
+      renderClientPaymentMethods();
+      recalculateClientFee();
+      document.getElementById('cfg-new-pin').value = '';
+
+      if (settings.scriptUrl) {
+        try {
+          await fetch(settings.scriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'SET_CONFIG',
+              packageFee: settings.packageFee,
+              perModuleFee: settings.perModuleFee
+            })
+          });
+          showToast(`Settings saved & synced!`);
+        } catch (err) {
+          showToast('Saved locally (Sync connection failed).', true);
+        }
+      } else {
+        showToast(`Rates & Payment Methods updated!`);
+      }
+    }
+
+    function copyScriptCode() {
+      const code = document.getElementById('apps-script-snippet').textContent;
+      copyText(code, 'Google Apps Script code copied!');
+    }
+
+    function renderAdminDashboard() {
+      updateKPIs();
+      renderAdminRecords();
+    }
+
+    function updateKPIs() {
+      const total = records.length;
+      const paidCount = records.filter(r => r.paidAmount > 0).length;
+      const revenue = records.reduce((s, r) => s + (Number(r.paidAmount) || 0), 0);
+      const due = records.reduce((s, r) => s + Math.max(0, (Number(r.totalFee) || 0) - (Number(r.paidAmount) || 0)), 0);
+      const allDone = records.filter(r =>
+        r.m1 === 'Completed' && r.m2 === 'Completed' && r.m3 === 'Completed' && r.m4 === 'Completed' && r.m5 === 'Completed'
+      ).length;
+      const inProgress = total - allDone;
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-paid-count').textContent = paidCount;
+      document.getElementById('kpi-revenue').textContent = `Rs. ${revenue.toLocaleString()}`;
+      document.getElementById('kpi-due').textContent = `Rs. ${due.toLocaleString()}`;
+      document.getElementById('kpi-progress').textContent = inProgress;
+      document.getElementById('kpi-all-done').textContent = allDone;
+    }
+
+    function cycleModuleStatus(id, modKey) {
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+      const order = ['Pending', 'In Progress', 'Completed', 'Not Selected'];
+      const idx = order.indexOf(r[modKey]);
+      r[modKey] = order[(idx + 1) % order.length];
+      saveRecords();
+      renderAdminDashboard();
+      showToast(`${modKey.toUpperCase()} updated to ${r[modKey]}`);
+    }
+
+    function markAllFiveComplete(id) {
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+      r.m1 = 'Completed';
+      r.m2 = 'Completed';
+      r.m3 = 'Completed';
+      r.m4 = 'Completed';
+      r.m5 = 'Completed';
+      saveRecords();
+      renderAdminDashboard();
+      showToast(`All 5 Modules marked Completed for ${r.name}!`);
+    }
+
+    function markRecordFullPaid(id) {
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+      r.paidAmount = r.totalFee;
+      saveRecords();
+      renderAdminDashboard();
+      showToast(`${r.name} marked Full Paid (Rs. ${r.totalFee})!`);
+    }
+
+    function viewScreenshot(id) {
+      const r = records.find(item => item.id === id);
+      if (!r || !r.screenshot) {
+        showToast('Is record ke sath screenshot attach nahi hai.', true);
+        return;
+      }
+      document.getElementById('ss-modal-title').textContent = `${r.name} — Payment Screenshot`;
+      document.getElementById('ss-modal-sub').textContent = `Paid: Rs. ${r.paidAmount} (${r.paymentMethod})`;
+      document.getElementById('ss-modal-img').src = r.screenshot;
+      document.getElementById('screenshot-modal').classList.remove('hidden');
+    }
+
+    function closeScreenshotModal() {
+      document.getElementById('screenshot-modal').classList.add('hidden');
+    }
+
+    function attachCertificateFile(event, id) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+
+      if (file.size > 3 * 1024 * 1024) {
+        showToast('File size 3MB se kam rakhein taake browser mein save ho sake.', true);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        r.certificateName = file.name;
+        r.certificateData = e.target.result;
+        saveRecords();
+        renderAdminRecords();
+        showToast(`Certificate "${file.name}" attached for ${r.name}!`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function downloadCertificate(id) {
+      const r = records.find(item => item.id === id);
+      if (!r || !r.certificateData) return;
+      const a = document.createElement('a');
+      a.href = r.certificateData;
+      a.download = r.certificateName || `${r.name}_PESRP_Certificate.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function sendCertificateWhatsApp(id) {
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+
+      let digits = String(r.phone || '').replace(/\D/g, '');
+      if (digits.startsWith('03')) digits = '92' + digits.slice(1);
+      else if (digits.startsWith('3') && digits.length === 10) digits = '92' + digits;
+
+      const msg =
+`Assalam-o-Alaikum *${r.name}*! 🎓🎉
+Mubarak ho! Aap ki *PESRP LMS Training* (Modules 1–5) mukammal ho chuki hai aur aap ka official *Training Certificate* tayyar hai.
+
+🆔 *Registration ID:* ${r.id}
+📍 *District:* ${r.district || r.school || ''}
+${r.certificateName ? `📄 *Certificate File:* ${r.certificateName}\n` : ''}
+⚠️ *Zaroori Hidayat:* Apni account security ke liye ab apna PESRP LMS password zaroor tabdeel kar lein.
+
+Shukriya!
+*TANVEER AMJAD PST* — Learn with Tanveer (@learnwithtanveer36)
+WhatsApp: 03047818536`;
+
+      if (r.certificateData && navigator.canShare) {
+        try {
+          const res = await fetch(r.certificateData);
+          const blob = await res.blob();
+          const file = new File([blob], r.certificateName || 'PESRP_Certificate.pdf', { type: blob.type });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: `PESRP Certificate - ${r.name}`,
+              text: msg
+            });
+            return;
+          }
+        } catch (err) {}
+      }
+
+      if (r.certificateData) {
+        downloadCertificate(id);
+        showToast('Certificate downloaded! WhatsApp chat khulne par file attach kar dein.');
+      }
+
+      window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function sendWhatsAppStatus(id) {
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+      let digits = String(r.phone || '').replace(/\D/g, '');
+      if (digits.startsWith('03')) digits = '92' + digits.slice(1);
+      else if (digits.startsWith('3') && digits.length === 10) digits = '92' + digits;
+
+      const due = Math.max(0, r.totalFee - r.paidAmount);
+      const msg =
+`Assalam-o-Alaikum *${r.name}*! 👋
+*PESRP LMS Training Progress Report*
+
+🆔 *ID:* ${r.id}
+📍 *District:* ${r.district || r.school || ''}
+📘 *Module 1:* ${r.m1}
+📘 *Module 2:* ${r.m2}
+📘 *Module 3:* ${r.m3}
+📘 *Module 4:* ${r.m4}
+📘 *Module 5:* ${r.m5}
+
+💰 *Advance Fee Paid:* Rs. ${r.paidAmount} / Rs. ${r.totalFee} ${due > 0 ? `(Balance Due: Rs. ${due})` : '(Paid in Full ✅)'}
+
+Shukriya!
+*TANVEER AMJAD PST* — Learn with Tanveer (03047818536)`;
+
+      window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function printRecordReceipt(id) {
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+      const area = document.getElementById('printable-receipt-area');
+      document.getElementById('p-rec-id').textContent = `Receipt #: ${r.id}`;
+      document.getElementById('p-rec-date').textContent = `Date: ${r.date}`;
+      document.getElementById('p-rec-name').textContent = r.name;
+      document.getElementById('p-rec-district').textContent = r.district || r.school || '';
+      document.getElementById('p-rec-phone').textContent = r.phone;
+      document.getElementById('p-rec-req').textContent = r.requiredModules.join(', ');
+      document.getElementById('p-rec-prog').textContent = `M1: ${r.m1} | M2: ${r.m2} | M3: ${r.m3} | M4: ${r.m4} | M5: ${r.m5}`;
+      document.getElementById('p-rec-method').textContent = r.paymentMethod || 'Advance';
+      document.getElementById('p-rec-paid').textContent = r.paidAmount;
+      document.getElementById('p-rec-total').textContent = r.totalFee;
+
+      area.classList.remove('hidden');
+      window.print();
+      area.classList.add('hidden');
+    }
+
+    function deleteRecord(id) {
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+      openConfirm('Delete Teacher Record?', `Remove "${r.name}" (${r.id}) permanently?`, () => {
+        records = records.filter(item => item.id !== id);
+        saveRecords();
+        renderAdminDashboard();
+        showToast('Record deleted.');
+      });
+    }
+
+    function getStatusBadgeStyle(status) {
+      if (status === 'Completed') return 'bg-emerald-600 text-white border-emerald-700';
+      if (status === 'In Progress') return 'bg-amber-400 text-slate-950 border-amber-500';
+      if (status === 'Not Selected') return 'bg-slate-100 text-slate-400 border-slate-200';
+      return 'bg-rose-50 text-rose-700 border-rose-200';
+    }
+
+    function renderAdminRecords() {
+      const container = document.getElementById('admin-records-container');
+      const q = document.getElementById('admin-search').value.toLowerCase().trim();
+      const filter = document.getElementById('admin-filter').value;
+
+      const filtered = records.filter(r => {
+        const districtText = (r.district || r.school || '').toLowerCase();
+        const matchQ =
+          r.name.toLowerCase().includes(q) ||
+          districtText.includes(q) ||
+          r.username.toLowerCase().includes(q) ||
+          r.phone.toLowerCase().includes(q) ||
+          r.id.toLowerCase().includes(q);
+
+        const doneCount = ['m1', 'm2', 'm3', 'm4', 'm5'].filter(k => r[k] === 'Completed').length;
+        const due = Math.max(0, r.totalFee - r.paidAmount);
+
+        if (filter === 'ALL_5_DONE') return matchQ && doneCount === 5;
+        if (filter === 'INCOMPLETE') return matchQ && doneCount < 5;
+        if (filter === 'DUE') return matchQ && due > 0;
+        return matchQ;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p class="text-slate-600 font-bold">No teacher registrations match your filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        const doneCount = ['m1', 'm2', 'm3', 'm4', 'm5'].filter(k => r[k] === 'Completed').length;
+        const due = Math.max(0, r.totalFee - r.paidAmount);
+        const districtVal = r.district || r.school || 'Punjab';
+
+        return `
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-6 space-y-4 transition-all hover:shadow-md hover:border-emerald-300">
+            <!-- Top Row: Teacher Info & Fee -->
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white font-mono text-xs font-bold">${escapeHTML(r.id)}</span>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHTML(r.name)}</h3>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${doneCount === 5 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                    ${doneCount === 5 ? '🎉 All 5 Complete' : `${doneCount} / 5 Modules Complete`}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${due === 0 ? 'bg-teal-100 text-teal-800' : 'bg-rose-100 text-rose-800'}">
+                    ${due === 0 ? `Paid Rs. ${r.paidAmount}` : `Due Rs. ${due}`}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1">📍 District: <strong>${escapeHTML(districtVal)}</strong> • 📞 ${escapeHTML(r.phone)} • 📅 ${escapeHTML(r.date)}</p>
+
+                <!-- LMS Credentials Box -->
+                <div class="mt-2.5 flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs">
+                  <span class="font-bold text-slate-700">LMS Login:</span>
+                  <code class="px-2 py-0.5 rounded bg-white border border-slate-200 font-bold text-emerald-800">${escapeHTML(r.username)}</code>
+                  <button type="button" onclick="copyText('${escapeHTML(r.username)}', 'Username copied!')" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 font-bold text-[11px]">Copy User</button>
+                  <code class="px-2 py-0.5 rounded bg-white border border-slate-200 font-bold text-rose-700">${escapeHTML(r.password)}</code>
+                  <button type="button" onclick="copyText('${escapeHTML(r.password)}', 'Password copied!')" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 font-bold text-[11px]">Copy Pass</button>
+                </div>
+              </div>
+
+              <!-- Payment & Screenshot Box -->
+              <div class="flex flex-wrap lg:flex-col items-start lg:items-end gap-2 shrink-0">
+                <div class="text-left lg:text-right">
+                  <p class="text-xs text-slate-500">Advance Paid (${escapeHTML(r.paymentMethod || 'Advance')})</p>
+                  <p class="text-sm font-extrabold text-slate-900">Rs. ${r.paidAmount} / Rs. ${r.totalFee}</p>
+                </div>
+                <button type="button" onclick="viewScreenshot('${r.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${r.screenshot ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-2xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
+                  🖼 ${r.screenshot ? 'View Payment Screenshot' : 'No Screenshot'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Modules 1 to 5 Tracker -->
+            <div class="pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                  Modules Progress (Tap any module to change status: Pending → In Progress → Completed)
+                </p>
+                <p class="text-[11px] font-semibold text-emerald-700">
+                  Requested: ${escapeHTML(r.requiredModules.join(', '))}
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                ${[1, 2, 3, 4, 5].map(num => {
+                  const key = 'm' + num;
+                  const st = r[key] || 'Pending';
+                  return `
+                    <button type="button" onclick="cycleModuleStatus('${r.id}', '${key}')" class="p-2.5 rounded-xl border text-left transition hover:opacity-90 ${getStatusBadgeStyle(st)}">
+                      <p class="text-[11px] font-extrabold uppercase">Module ${num}</p>
+                      <p class="text-xs font-bold mt-0.5">${escapeHTML(st)}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                ${doneCount < 5 ? `
+                  <button type="button" onclick="markAllFiveComplete('${r.id}')" class="px-3 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold">
+                    ✓ Complete All 5
+                  </button>
+                ` : ''}
+                ${due > 0 ? `
+                  <button type="button" onclick="markRecordFullPaid('${r.id}')" class="px-3 py-2 rounded-xl bg-teal-100 hover:bg-teal-200 text-teal-900 text-xs font-bold">
+                    ✓ Full Paid (Rs. ${r.totalFee})
+                  </button>
+                ` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="cursor-pointer px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">
+                  📎 ${r.certificateName ? 'Change Certificate' : 'Attach Certificate'}
+                  <input type="file" accept=".pdf,image/*" class="hidden" onchange="attachCertificateFile(event, '${r.id}')" />
+                </label>
+                <button type="button" onclick="sendCertificateWhatsApp('${r.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
+                  🎓 Send Certificate WA
+                </button>
+                <button type="button" onclick="sendWhatsAppStatus('${r.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                  💬 WhatsApp Status
+                </button>
+                <button type="button" onclick="printRecordReceipt('${r.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+                  🖨 Receipt
+                </button>
+                <button type="button" onclick="deleteRecord('${r.id}')" class="px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold">
+                  Delete
+                </button>
+              </div>
+            </div>
+
+            ${r.certificateName ? `
+              <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-indigo-950">🎓 Attached Certificate: ${escapeHTML(r.certificateName)}</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="downloadCertificate('${r.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-800 font-bold hover:bg-indigo-100">
+                    ⬇ Download File
+                  </button>
+                  <button type="button" onclick="sendCertificateWhatsApp('${r.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold hover:bg-indigo-700">
+                    📤 Share on WhatsApp
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportCSV() {
+      const headers = ['ID', 'Date', 'Teacher Name', 'WhatsApp', 'District', 'LMS Username', 'LMS Password', 'Requested Modules', 'Total Fee', 'Paid Amount', 'Payment Method', 'Module 1', 'Module 2', 'Module 3', 'Module 4', 'Module 5', 'Certificate'];
+      const rows = records.map(r => [
+        r.id, r.date, r.name, r.phone, r.district || r.school || '', r.username, r.password,
+        r.requiredModules.join(' | '), r.totalFee, r.paidAmount, r.paymentMethod,
+        r.m1, r.m2, r.m3, r.m4, r.m5, r.certificateName || 'Not Attached'
+      ]);
+
+      const csvContent = [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `PESRP_LMS_Clients_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Excel CSV downloaded!');
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
